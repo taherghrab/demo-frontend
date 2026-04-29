@@ -1,0 +1,142 @@
+<div class="dp-page">
+  <div class="dp-wrapper">
+
+    <!-- TOP HERO BANNER -->
+    <div class="dp-hero">
+      <div class="dp-hero-left">
+        <div class="dp-avatar-large">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#0d6efd" stroke-width="1.2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <div class="dp-hero-info">
+          <h1 class="dp-hero-name">{{ (form.prenom || '') + ' ' + (form.nom || '') || 'Patient' }}</h1>
+          <div class="dp-hero-badges">
+            <span class="badge badge-blood">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              {{ form.groupeSanguin || '—' }}
+            </span>
+            <span class="badge badge-age">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {{ form.age ? form.age + ' ans' : '—' }}
+            </span>
+          </div>
+        </div>
+      </div>
+      <button *ngIf="isPatient && !editMode" class="btn-edit" (click)="toggleEdit()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        Modifier
+      </button>
+    </div>
+
+    <!-- SECRET CODE BANNER -->
+    <div class="dp-secret-banner">
+      <div class="secret-left">
+        <div class="secret-icon-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d6efd" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <div>
+          <p class="secret-title">Code secret du dossier</p>
+          <p class="secret-code">{{ codeSecret }}</p>
+        </div>
+      </div>
+      <span class="secret-tip">Partagez ce code avec votre médecin</span>
+    </div>
+
+    <!-- MAIN CONTENT GRID -->
+    <div class="dp-main-grid">
+
+      <!-- CARD: IDENTITÉ -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d6efd" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          Identité
+        </div>
+        <div class="info-card-body">
+
+          <div class="info-row">
+            <div class="info-field">
+              <span class="field-label">Nom</span>
+              <span class="field-value" *ngIf="!editMode">{{ form.nom || '—' }}</span>
+              <input *ngIf="editMode" [(ngModel)]="form.nom" class="form-input" placeholder="Nom">
+            </div>
+            <div class="info-field">
+              <span class="field-label">Prénom</span>
+              <span class="field-value" *ngIf="!editMode">{{ form.prenom || '—' }}</span>
+              <input *ngIf="editMode" [(ngModel)]="form.prenom" class="form-input" placeholder="Prénom">
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-field">
+              <span class="field-label">Âge</span>
+              <span class="field-value" *ngIf="!editMode">{{ form.age ? form.age + ' ans' : '—' }}</span>
+              <input *ngIf="editMode" type="number" [(ngModel)]="form.age" class="form-input" placeholder="Ex: 30">
+            </div>
+            <div class="info-field">
+              <span class="field-label">Groupe sanguin</span>
+              <span class="field-value blood-type" *ngIf="!editMode">{{ form.groupeSanguin || '—' }}</span>
+              <input *ngIf="editMode" [(ngModel)]="form.groupeSanguin" class="form-input" placeholder="Ex: O+">
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CARD: MÉDICAL -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d6efd" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          Informations médicales
+        </div>
+        <div class="info-card-body">
+
+          <div class="info-field full-width">
+            <span class="field-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e05252" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Allergies
+            </span>
+            <span class="field-value allergy-value" *ngIf="!editMode">{{ form.allergies || 'Aucune allergie connue' }}</span>
+            <input *ngIf="editMode" [(ngModel)]="form.allergies" class="form-input" placeholder="Ex: Pénicilline, Arachides">
+          </div>
+
+          <div class="info-field full-width" style="margin-top: 20px;">
+            <span class="field-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Antécédents médicaux
+            </span>
+            <span class="field-value" *ngIf="!editMode">{{ form.antecedents || 'Aucun antécédent connu' }}</span>
+            <input *ngIf="editMode" [(ngModel)]="form.antecedents" class="form-input" placeholder="Ex: Diabète, Hypertension">
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER ACTIONS -->
+    <div class="dp-footer" *ngIf="editMode">
+      <button class="btn-cancel" (click)="toggleEdit()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Annuler
+      </button>
+      <button class="btn-save" (click)="save()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Enregistrer les modifications
+      </button>
+    </div>
+
+  </div>
+</div>

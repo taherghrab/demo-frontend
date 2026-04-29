@@ -1,0 +1,509 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+ 
+/* ─── Variables ─────────────────────────────────── */
+.cons-page {
+  --navy:        #0a1f44;
+  --blue:        #1847d6;
+  --blue-soft:   #e8eeff;
+  --blue-mid:    #b8c9ff;
+  --teal:        #059c86;
+  --teal-soft:   #d8f5f0;
+  --teal-mid:    #7ed9cc;
+  --slate:       #1e293b;
+  --muted:       #64748b;
+  --muted-light: #94a3b8;
+  --border:      #dde3ee;
+  --border-soft: #eef1f8;
+  --surface:     #ffffff;
+  --surface-2:   #f7f9fe;
+  --bg:          #eef2fb;
+  --shadow-xs:   0 1px 2px rgba(10,31,68,.06);
+  --shadow-sm:   0 2px 8px rgba(10,31,68,.08), 0 1px 3px rgba(10,31,68,.05);
+  --shadow-md:   0 6px 20px rgba(10,31,68,.10), 0 2px 6px rgba(10,31,68,.06);
+  --shadow-lg:   0 16px 48px rgba(10,31,68,.13), 0 4px 14px rgba(10,31,68,.08);
+  --shadow-blue: 0 6px 20px rgba(24,71,214,.28);
+  --r:           16px;
+  --r-sm:        10px;
+  --r-xs:        6px;
+ 
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 44px 28px 96px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--slate);
+  background: var(--bg);
+  min-height: 100vh;
+}
+ 
+/* ─── Page Header ───────────────────────────────── */
+.cons-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  gap: 16px;
+}
+.cons-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cons-header-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--blue);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-blue);
+  flex-shrink: 0;
+  color: #fff;
+}
+.cons-header-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -.025em;
+  margin: 0 0 3px;
+  line-height: 1.15;
+}
+.cons-header-sub {
+  font-size: .82rem;
+  color: var(--muted);
+  margin: 0;
+  font-weight: 400;
+}
+.cons-header-badge {
+  background: var(--navy);
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-size: .75rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  letter-spacing: .02em;
+}
+ 
+/* ─── Consultation Card ─────────────────────────── */
+.cons-card {
+  display: flex;
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s ease;
+  animation: slideUp .38s ease both;
+  will-change: transform;
+}
+.cons-card:hover {
+  transform: translateY(-3px) scale(1.002);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--blue-mid);
+}
+ 
+/* colored left strip */
+.cons-card-strip {
+  width: 5px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--blue) 0%, var(--teal) 100%);
+}
+ 
+.cons-card-body {
+  flex: 1;
+  padding: 22px 26px;
+  min-width: 0;
+}
+ 
+/* card top row */
+.cons-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.cons-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-radius: 20px;
+  padding: 4px 11px;
+  letter-spacing: .01em;
+}
+.cons-date-badge svg { flex-shrink: 0; }
+.cons-card-index {
+  font-family: 'Sora', sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--muted-light);
+  letter-spacing: .06em;
+}
+ 
+/* diagnostic content */
+.cons-diag-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 6px;
+  letter-spacing: -.01em;
+}
+.cons-diag-desc {
+  font-size: .88rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 0;
+}
+ 
+/* separator */
+.cons-sep {
+  height: 1px;
+  background: var(--border-soft);
+  margin: 16px 0;
+}
+ 
+/* ordonnance header */
+.cons-ord-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+ 
+/* med pills grid */
+.cons-med-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cons-med-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--teal-soft);
+  border: 1px solid var(--teal-mid);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: .82rem;
+}
+.cons-med-name {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  color: var(--navy);
+}
+.cons-med-sep {
+  color: var(--teal-mid);
+  font-weight: 700;
+  font-size: .7rem;
+}
+.cons-med-info {
+  color: var(--teal);
+  font-weight: 500;
+}
+ 
+/* ─── Empty State ───────────────────────────────── */
+.cons-empty {
+  background: var(--surface);
+  border-radius: var(--r);
+  border: 2px dashed var(--border);
+  padding: 64px 24px;
+  text-align: center;
+  animation: slideUp .38s ease both;
+}
+.cons-empty-ring {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  border: 2px solid var(--blue-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+.cons-empty-icon {
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cons-empty h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+.cons-empty p {
+  font-size: .86rem;
+  color: var(--muted);
+  max-width: 320px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+ 
+/* ─── Form Section ──────────────────────────────── */
+.cons-form-wrap {
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-top: 36px;
+  animation: slideUp .4s ease .08s both;
+}
+ 
+.cons-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a7a 100%);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.cons-form-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cons-form-header-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,.12);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.15);
+}
+.cons-form-header h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  letter-spacing: -.01em;
+}
+.cons-form-label {
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: rgba(255,255,255,.5);
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+ 
+.cons-form-body {
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+ 
+/* Fields */
+.cons-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cons-field-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.cons-field-label svg { color: var(--blue); }
+ 
+.cons-input,
+.cons-textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .9rem;
+  color: var(--slate);
+  background: var(--surface-2);
+  transition: border-color .18s, box-shadow .18s, background .18s;
+  outline: none;
+}
+.cons-input:focus,
+.cons-textarea:focus {
+  border-color: var(--blue);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(24,71,214,.10);
+}
+.cons-input::placeholder,
+.cons-textarea::placeholder { color: var(--muted-light); }
+.cons-textarea { resize: vertical; min-height: 88px; line-height: 1.6; }
+ 
+/* Medicaments sub-section */
+.cons-med-section {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 16px 18px;
+}
+.cons-med-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.cons-med-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--teal);
+}
+.cons-med-count {
+  background: var(--teal);
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 1px 7px;
+  letter-spacing: 0;
+}
+.cons-btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  background: transparent;
+  border: 1.5px solid var(--teal);
+  color: var(--teal);
+  border-radius: var(--r-xs);
+  font-family: 'Sora', sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.cons-btn-add:hover {
+  background: var(--teal);
+  color: #fff;
+}
+ 
+/* Med row */
+.cons-med-row {
+  display: grid;
+  grid-template-columns: 28px 2fr 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xs);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.cons-med-num {
+  width: 22px;
+  height: 22px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-radius: 50%;
+  font-family: 'Sora', sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cons-med-input {
+  padding: 8px 11px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-xs);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .86rem;
+  color: var(--slate);
+  background: var(--surface-2);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  width: 100%;
+}
+.cons-med-input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(5,156,134,.10);
+  background: var(--surface);
+}
+.cons-med-input::placeholder { color: var(--muted-light); font-size: .82rem; }
+.cons-med-input--sm { font-size: .82rem; }
+ 
+.cons-med-empty {
+  text-align: center;
+  font-size: .82rem;
+  color: var(--muted-light);
+  padding: 14px 0 6px;
+}
+ 
+/* Save button */
+.cons-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+.cons-btn-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-sm);
+  font-family: 'Sora', sans-serif;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-blue);
+  transition: background .18s, transform .15s, box-shadow .18s;
+  letter-spacing: -.01em;
+}
+.cons-btn-save:hover {
+  background: #1340c4;
+  box-shadow: 0 8px 26px rgba(24,71,214,.35);
+  transform: translateY(-1px);
+}
+.cons-btn-save:active { transform: scale(.97); }
+ 
+/* ─── Animations ────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* ─── Responsive ────────────────────────────────── */
+@media (max-width: 640px) {
+  .cons-page { padding: 28px 16px 64px; }
+  .cons-header { flex-direction: column; align-items: flex-start; }
+  .cons-med-row { grid-template-columns: 24px 1fr; }
+  .cons-med-input--sm { grid-column: 2; }
+  .cons-form-body { padding: 22px 18px; gap: 16px; }
+}

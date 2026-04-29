@@ -1,0 +1,140 @@
+<div class="vitale-page">
+  <div class="vitale-container">
+
+    <!-- HEADER -->
+    <div class="vitale-header">
+      <div class="vitale-header-left">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d6efd" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <span>Données Vitales</span>
+      </div>
+    </div>
+
+    <!-- LIST -->
+    <div class="vitale-body">
+
+      <div *ngIf="vitales.length > 0; else noData" class="vitale-list">
+        <div *ngFor="let v of vitales" class="vitale-card">
+
+          <div class="vitale-date">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            {{ v.date }}
+          </div>
+
+          <div class="vitale-metrics">
+
+            <div class="metric-item">
+              <div class="metric-icon metric-temp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="metric-label">Température</p>
+                <p class="metric-value">{{ v.temperature }} <span class="metric-unit">°C</span></p>
+              </div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-icon metric-tension">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="metric-label">Tension</p>
+                <p class="metric-value">{{ v.tension }}</p>
+              </div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-icon metric-cardio">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+              </div>
+              <div>
+                <p class="metric-label">Fréquence cardiaque</p>
+                <p class="metric-value">{{ v.frequenceCardiaque }} <span class="metric-unit">bpm</span></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- NO DATA -->
+      <ng-template #noData>
+        <div class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#c0cce0" stroke-width="1.5">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <p>Aucune donnée vitale trouvée</p>
+        </div>
+      </ng-template>
+
+    </div>
+
+    <!-- ADD FORM — INFIRMIER ONLY -->
+    <div *ngIf="isInfirmier" class="vitale-form-section">
+
+      <div class="form-section-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d6efd" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        Ajouter des données vitales
+      </div>
+
+      <div class="vitale-form-grid">
+
+        <div class="form-group">
+          <label class="form-label">Température</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+            </svg>
+            <input [(ngModel)]="form.temperature" class="form-input" placeholder="Ex: 37.5">
+            <span class="input-suffix">°C</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Tension artérielle</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <input [(ngModel)]="form.tension" class="form-input" placeholder="Ex: 120/80">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Fréquence cardiaque</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            <input [(ngModel)]="form.frequenceCardiaque" class="form-input" placeholder="Ex: 72">
+            <span class="input-suffix">bpm</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="form-footer">
+        <button class="btn-add" (click)="addVitale()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          Ajouter
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<nav class="navbar">
+
+  <!-- LOGO -->
+  <div class="navbar-brand">
+   <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3db8ff"/>
+      <stop offset="100%" stop-color="#0d6efd"/>
+    </linearGradient>
+  </defs>
+  <path d="M50 85 C50 85 10 58 10 33 C10 18 22 8 35 8 C42 8 48 12 50 16 C52 12 58 8 65 8 C78 8 90 18 90 33 C90 58 50 85 50 85Z" fill="url(#hg)"/>
+  <rect x="38" y="24" width="24" height="8" rx="2" fill="white"/>
+  <rect x="38" y="32" width="8" height="21" rx="2" fill="white"/>
+  <rect x="54" y="32" width="8" height="21" rx="2" fill="white"/>
+  <rect x="38" y="45" width="24" height="8" rx="2" fill="white"/>
+</svg>
+    <div class="brand-text">
+      <span class="brand-name">MediDossier</span>
+      <span class="brand-sub">Dossier Médical</span>
+    </div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="navbar-links">
+
+    <!-- NOT LOGGED -->
+    <ng-container *ngIf="!isLogged">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" class="nav-link">About Us</a>
+      <a routerLink="/contact" routerLinkActive="active" class="nav-link">Contact</a>
+      <a routerLink="/login" class="btn-login">Login</a>
+      <a routerLink="/register" class="btn-register">Register</a>
+    </ng-container>
+
+    <!-- PATIENT -->
+    <ng-container *ngIf="isLogged && role === 'ROLE_PATIENT'">
+      <a routerLink="/dossier/personnel" routerLinkActive="active" class="nav-link">Données Personnelles</a>
+      <a routerLink="/dossier/vital" routerLinkActive="active" class="nav-link">Données Vitales</a>
+      <a routerLink="/dossier/consultations" routerLinkActive="active" class="nav-link">Consultations</a>
+      <a routerLink="/dossier/examens" routerLinkActive="active" class="nav-link">Examens</a>
+      <div class="user-pill">
+        <div class="user-avatar">{{ username.charAt(0).toUpperCase() }}</div>
+        <span class="user-name">{{ username }}</span>
+      </div>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </ng-container>
+
+    <!-- STAFF -->
+    <ng-container *ngIf="isLogged && role !== 'ROLE_PATIENT'">
+      <a routerLink="/dossier/personnel" routerLinkActive="active" class="nav-link">Données Personnelles Patient</a>
+      <a routerLink="/dossier/vital" routerLinkActive="active" class="nav-link">Données Vitales Patient</a>
+      <a routerLink="/dossier/consultations" routerLinkActive="active" class="nav-link">Consultations Patient</a>
+      <a routerLink="/dossier/examens" routerLinkActive="active" class="nav-link">Examens Patient</a>
+      <a routerLink="/recherche" routerLinkActive="active" class="nav-link nav-recherche">Recherche Patient</a>
+      <div class="user-pill">
+        <div class="user-avatar">{{ username.charAt(0).toUpperCase() }}</div>
+        <span class="user-name">{{ username }}</span>
+      </div>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </ng-container>
+
+  </div>
+
+</nav>

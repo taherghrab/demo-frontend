@@ -1,0 +1,465 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+ 
+/* ─── Variables ─────────────────────────────────── */
+.exam-page {
+  --navy:        #0a1f44;
+  --blue:        #1847d6;
+  --blue-soft:   #e8eeff;
+  --blue-mid:    #b8c9ff;
+  --indigo:      #4f46e5;
+  --indigo-soft: #ede9fe;
+  --teal:        #059c86;
+  --teal-soft:   #d8f5f0;
+  --amber:       #d97706;
+  --amber-soft:  #fef3c7;
+  --slate:       #1e293b;
+  --muted:       #64748b;
+  --muted-light: #94a3b8;
+  --border:      #dde3ee;
+  --border-soft: #eef1f8;
+  --surface:     #ffffff;
+  --surface-2:   #f7f9fe;
+  --bg:          #eef2fb;
+  --shadow-sm:   0 2px 8px rgba(10,31,68,.08), 0 1px 3px rgba(10,31,68,.05);
+  --shadow-md:   0 6px 20px rgba(10,31,68,.10), 0 2px 6px rgba(10,31,68,.06);
+  --shadow-lg:   0 16px 48px rgba(10,31,68,.13), 0 4px 14px rgba(10,31,68,.08);
+  --shadow-blue: 0 6px 20px rgba(24,71,214,.28);
+  --r:           16px;
+  --r-sm:        10px;
+  --r-xs:        6px;
+ 
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 44px 28px 96px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--slate);
+  background: var(--bg);
+  min-height: 100vh;
+}
+ 
+/* ─── Page Header ───────────────────────────────── */
+.exam-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+.exam-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.exam-header-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--indigo);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(79,70,229,.30);
+  flex-shrink: 0;
+  color: #fff;
+}
+.exam-header-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -.025em;
+  margin: 0 0 3px;
+  line-height: 1.15;
+}
+.exam-header-sub {
+  font-size: .82rem;
+  color: var(--muted);
+  margin: 0;
+}
+.exam-header-badge {
+  background: var(--navy);
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-size: .75rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  letter-spacing: .02em;
+}
+ 
+/* ─── Code Secret Card ──────────────────────────── */
+.exam-code-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  border-radius: var(--r-sm);
+  padding: 14px 20px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 16px rgba(49,46,129,.30);
+}
+.exam-code-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.exam-code-icon {
+  width: 32px;
+  height: 32px;
+  background: rgba(255,255,255,.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,.8);
+  border: 1px solid rgba(255,255,255,.15);
+}
+.exam-code-label {
+  font-size: .78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: rgba(255,255,255,.55);
+}
+.exam-code-value {
+  font-family: 'Sora', sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 6px;
+  padding: 5px 16px;
+  letter-spacing: .08em;
+}
+ 
+/* ─── Exam Card ─────────────────────────────────── */
+.exam-card {
+  display: flex;
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s ease;
+  animation: slideUp .38s ease both;
+  will-change: transform;
+}
+.exam-card:hover {
+  transform: translateY(-3px) scale(1.002);
+  box-shadow: var(--shadow-lg);
+  border-color: #c4b5fd;
+}
+.exam-card-strip {
+  width: 5px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--indigo) 0%, var(--teal) 100%);
+}
+.exam-card-body {
+  flex: 1;
+  padding: 20px 24px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+ 
+/* card top */
+.exam-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.exam-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Sora', sans-serif;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  border-radius: 20px;
+  padding: 4px 12px;
+  letter-spacing: .01em;
+}
+.exam-card-index {
+  font-family: 'Sora', sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--muted-light);
+  letter-spacing: .06em;
+}
+ 
+.exam-desc {
+  font-size: .9rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 0;
+}
+ 
+/* card footer */
+.exam-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-soft);
+  margin-top: 2px;
+}
+.exam-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.exam-file-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border-radius: 6px;
+  padding: 4px 12px;
+  text-decoration: none;
+  transition: background .15s, color .15s;
+  margin-left: auto;
+}
+.exam-file-link:hover {
+  background: var(--teal);
+  color: #fff;
+}
+.exam-no-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .75rem;
+  color: var(--muted-light);
+  margin-left: auto;
+}
+ 
+/* ─── Empty State ───────────────────────────────── */
+.exam-empty {
+  background: var(--surface);
+  border-radius: var(--r);
+  border: 2px dashed var(--border);
+  padding: 64px 24px;
+  text-align: center;
+  animation: slideUp .38s ease both;
+}
+.exam-empty-ring {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--indigo-soft);
+  border: 2px solid #c4b5fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+.exam-empty-icon { color: var(--indigo); display: flex; align-items: center; justify-content: center; }
+.exam-empty h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+.exam-empty p { font-size: .86rem; color: var(--muted); max-width: 300px; margin: 0 auto; line-height: 1.6; }
+ 
+/* ─── Form Section ──────────────────────────────── */
+.exam-form-wrap {
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-top: 36px;
+  animation: slideUp .4s ease .08s both;
+}
+.exam-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.exam-form-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.exam-form-header-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,.12);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.15);
+}
+.exam-form-header h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+.exam-form-role {
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: rgba(255,255,255,.5);
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+ 
+.exam-form-body {
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+ 
+/* Fields */
+.exam-field { display: flex; flex-direction: column; gap: 7px; }
+.exam-field-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.exam-field-label svg { color: var(--indigo); }
+ 
+.exam-input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .9rem;
+  color: var(--slate);
+  background: var(--surface-2);
+  transition: border-color .18s, box-shadow .18s, background .18s;
+  outline: none;
+}
+.exam-input:focus {
+  border-color: var(--indigo);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(79,70,229,.10);
+}
+.exam-input::placeholder { color: var(--muted-light); }
+ 
+/* File upload zone */
+.exam-file-zone {
+  display: block;
+  cursor: pointer;
+}
+.exam-file-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.exam-file-zone-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px 20px;
+  border: 2px dashed #c4b5fd;
+  border-radius: var(--r-sm);
+  background: var(--indigo-soft);
+  transition: border-color .18s, background .18s;
+  text-align: center;
+}
+.exam-file-zone:hover .exam-file-zone-inner {
+  border-color: var(--indigo);
+  background: #ddd6fe;
+}
+.exam-file-zone-icon {
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--indigo);
+  box-shadow: var(--shadow-sm);
+}
+.exam-file-zone-text {
+  font-family: 'Sora', sans-serif;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--indigo);
+}
+.exam-file-zone-hint {
+  font-size: .75rem;
+  color: var(--muted);
+}
+ 
+/* Upload button */
+.exam-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+.exam-btn-upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: var(--indigo);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-sm);
+  font-family: 'Sora', sans-serif;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(79,70,229,.30);
+  transition: background .18s, transform .15s, box-shadow .18s;
+  letter-spacing: -.01em;
+}
+.exam-btn-upload:hover {
+  background: #4338ca;
+  box-shadow: 0 8px 28px rgba(79,70,229,.38);
+  transform: translateY(-1px);
+}
+.exam-btn-upload:active { transform: scale(.97); }
+ 
+/* ─── Animation ─────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* ─── Responsive ────────────────────────────────── */
+@media (max-width: 640px) {
+  .exam-page { padding: 28px 16px 64px; }
+  .exam-header { flex-direction: column; align-items: flex-start; }
+  .exam-card-footer { flex-direction: column; align-items: flex-start; }
+  .exam-file-link, .exam-no-file { margin-left: 0; }
+  .exam-form-body { padding: 22px 18px; }
+}

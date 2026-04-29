@@ -1,0 +1,65 @@
+/* PAGE */
+.rech-page {
+  min-height: 100vh;
+  background: #eef2fb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+/* CARD */
+.rech-container {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* TITLE */
+.rech-title {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #0a1f44;
+}
+
+/* SUBTITLE */
+.rech-subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+/* SEARCH BOX */
+.rech-box {
+  display: flex;
+  gap: 10px;
+}
+
+/* INPUT */
+.rech-input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* BUTTON */
+.rech-btn {
+  background: #1847d6;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.rech-btn:hover {
+  background: #0f36a8;
+}

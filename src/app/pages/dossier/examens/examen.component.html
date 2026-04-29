@@ -1,0 +1,176 @@
+<div class="exam-page">
+
+  <!-- ═══════════════ PAGE HEADER ═══════════════ -->
+  <div class="exam-header">
+    <div class="exam-header-left">
+      <div class="exam-header-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+          <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="exam-header-title">Examens Médicaux</h1>
+        <p class="exam-header-sub">Résultats et fichiers d'analyses</p>
+      </div>
+    </div>
+    <div class="exam-header-badge" *ngIf="examens.length > 0">
+      {{ examens.length }} examen{{ examens.length > 1 ? 's' : '' }}
+    </div>
+  </div>
+
+  <!-- ═══════════════ CODE SECRET ═══════════════ -->
+
+
+  <!-- ═══════════════ LIST ═══════════════ -->
+  <div *ngIf="examens.length > 0; else noData">
+    <div class="exam-card" *ngFor="let e of examens; let i = index" [style.animation-delay]="i * 60 + 'ms'">
+
+      <div class="exam-card-strip"></div>
+
+      <div class="exam-card-body">
+
+        <div class="exam-card-top">
+          <div class="exam-type-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/>
+            </svg>
+            {{ e.type }}
+          </div>
+          <span class="exam-card-index">#{{ i + 1 }}</span>
+        </div>
+
+        <p class="exam-desc">{{ e.description }}</p>
+
+        <div class="exam-card-footer">
+          <span class="exam-date">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+            {{ e.date }}
+          </span>
+
+          <a
+            *ngIf="e.filePath"
+            [href]="'http://localhost:8080/' + e.filePath"
+            target="_blank"
+            class="exam-file-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Voir le fichier
+          </a>
+
+          <span class="exam-no-file" *ngIf="!e.filePath">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            Aucun fichier
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ EMPTY STATE ═══════════════ -->
+  <ng-template #noData>
+    <div class="exam-empty">
+      <div class="exam-empty-ring">
+        <div class="exam-empty-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+          </svg>
+        </div>
+      </div>
+      <h3>Aucun examen trouvé</h3>
+      <p>Les examens apparaîtront ici une fois ajoutés par l'agent.</p>
+    </div>
+  </ng-template>
+
+  <!-- ═══════════════ FORM (agent uniquement) ═══════════════ -->
+  <div class="exam-form-wrap" *ngIf="isAgent">
+
+    <div class="exam-form-header">
+      <div class="exam-form-header-left">
+        <div class="exam-form-header-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>
+          </svg>
+        </div>
+        <h3>Ajouter un examen</h3>
+      </div>
+      <span class="exam-form-role">Agent</span>
+    </div>
+
+    <div class="exam-form-body">
+
+      <!-- Type -->
+      <div class="exam-field">
+        <label class="exam-field-label">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          Type d'examen
+        </label>
+        <input
+          class="exam-input"
+          type="text"
+          [(ngModel)]="form.type"
+          placeholder="Ex : Analyse sanguine, Radio thorax…"
+        />
+      </div>
+
+      <!-- Description -->
+      <div class="exam-field">
+        <label class="exam-field-label">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>
+          </svg>
+          Description
+        </label>
+        <input
+          class="exam-input"
+          type="text"
+          [(ngModel)]="form.description"
+          placeholder="Brève description de l'examen…"
+        />
+      </div>
+
+      <!-- File upload -->
+      <div class="exam-field">
+        <label class="exam-field-label">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Fichier (PDF, image…)
+        </label>
+        <label class="exam-file-zone">
+          <input type="file" class="exam-file-input" (change)="onFileSelected($event)" />
+          <div class="exam-file-zone-inner">
+            <div class="exam-file-zone-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <span class="exam-file-zone-text">Cliquez ou glissez un fichier ici</span>
+            <span class="exam-file-zone-hint">PDF, JPG, PNG — max 10 MB</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- Actions -->
+      <div class="exam-form-actions">
+        <button class="exam-btn-upload" type="button" (click)="addExamen()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Uploader l'examen
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

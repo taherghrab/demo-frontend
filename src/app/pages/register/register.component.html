@@ -1,0 +1,100 @@
+<div class="register-page">
+  <div class="register-card">
+
+    <!-- HEADER -->
+    <div class="register-header">
+      <svg width="48" height="48" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3db8ff"/>
+            <stop offset="100%" stop-color="#0d6efd"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 85 C50 85 10 58 10 33 C10 18 22 8 35 8 C42 8 48 12 50 16 C52 12 58 8 65 8 C78 8 90 18 90 33 C90 58 50 85 50 85Z" fill="url(#hg)"/>
+        <rect x="38" y="24" width="24" height="8" rx="2" fill="white"/>
+        <rect x="38" y="32" width="8" height="21" rx="2" fill="white"/>
+        <rect x="54" y="32" width="8" height="21" rx="2" fill="white"/>
+        <rect x="38" y="45" width="24" height="8" rx="2" fill="white"/>
+      </svg>
+      <h2 class="register-title">Create Account</h2>
+      <p class="register-sub">Join MediDossier today</p>
+    </div>
+
+    <!-- SUCCESS -->
+    <div *ngIf="successMsg" class="alert alert-success">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      {{ successMsg }}
+    </div>
+
+    <!-- ERROR -->
+    <div *ngIf="errorMsg" class="alert alert-error">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      {{ errorMsg }}
+    </div>
+
+    <!-- FORM -->
+    <div class="form-body">
+
+      <!-- EMAIL -->
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <div class="input-wrap">
+          <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <input
+            type="email"
+            [(ngModel)]="email"
+            placeholder="you@example.com"
+            class="form-input">
+        </div>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-wrap">
+          <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input
+            type="password"
+            [(ngModel)]="password"
+            placeholder="Min. 8 characters"
+            class="form-input">
+        </div>
+      </div>
+
+      <!-- ROLE -->
+      <div class="form-group">
+        <label class="form-label">Rôle</label>
+        <div class="input-wrap">
+          <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <select [(ngModel)]="role" class="form-input form-select">
+            <option *ngFor="let r of roles" [value]="r.value">{{ r.label }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PROFESSIONAL NUMBER -->
+      <div *ngIf="role !== 'ROLE_PATIENT'" class="form-group">
+        <label class="form-label">Numéro professionnel</label>
+        <div class="input-wrap">
+          <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <input
+            type="text"
+            [(ngModel)]="registrationNumber"
+            placeholder="Enter your professional ID"
+            class="form-input">
+        </div>
+      </div>
+
+      <!-- BUTTON -->
+      <button (click)="onRegister()" class="btn-submit">
+        Create Account
+      </button>
+
+      <p class="login-link">
+        Already have an account? <a routerLink="/login">Sign in</a>
+      </p>
+
+    </div>
+
+  </div>
+</div>

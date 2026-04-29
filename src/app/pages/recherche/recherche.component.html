@@ -1,0 +1,30 @@
+<div class="rech-page">
+
+  <div class="rech-container">
+
+    <!-- TITLE -->
+    <h1 class="rech-title">Recherche Patient</h1>
+    <p class="rech-subtitle">
+      Entrez le code secret pour accéder au dossier médical
+    </p>
+
+    <!-- SEARCH BOX -->
+    <div class="rech-box">
+
+      <input
+        type="text"
+        [(ngModel)]="code"
+        placeholder="Code secret du patient..."
+        (keyup.enter)="search()"
+        class="rech-input"
+      />
+
+      <button (click)="search()" class="rech-btn">
+        Rechercher
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
